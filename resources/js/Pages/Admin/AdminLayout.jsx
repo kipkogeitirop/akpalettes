@@ -17,8 +17,8 @@ export default function AdminLayout({ title, children }) {
             <Head title={`${title} — AK PALETTES Admin`} />
             <aside className="admin-sidebar">
                 <Link className="admin-brand" href="/admin">
-                    <span className="wordmark-mark">AK</span>
-                    <span><strong>PALETTES</strong><small>STUDIO ADMIN</small></span>
+                    <img src="/images/brand/ak-palettes-logo-header.png" alt="AK Palettes" width="405" height="112" />
+                    <small>STUDIO ADMIN</small>
                 </Link>
                 <nav aria-label="Admin navigation">
                     {navigation.map((item) => {

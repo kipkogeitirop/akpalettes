@@ -32,6 +32,8 @@ class SeoMeta
 
     public const PortraitImage = '/images/aloknanda-kundu.jpg';
 
+    public const Logo = '/images/brand/ak-palettes-logo.png';
+
     /**
      * @param  list<array<string, mixed>>  $schema
      * @return Seo
@@ -87,7 +89,12 @@ class SeoMeta
             'jobTitle' => 'Artist and painter',
             'url' => url('/about'),
             'image' => $this->absoluteUrl(self::PortraitImage),
-            'brand' => ['@type' => 'Brand', 'name' => self::SiteName],
+            'brand' => [
+                '@type' => 'Brand',
+                'name' => self::SiteName,
+                'slogan' => 'Crafting Dreams',
+                'logo' => $this->absoluteUrl(self::Logo),
+            ],
             'knowsAbout' => ['Painting', 'Indian traditional art', 'African art', 'Contemporary art'],
             'sameAs' => $instagramHandle !== '' ? ["https://www.instagram.com/{$instagramHandle}/"] : null,
         ]);

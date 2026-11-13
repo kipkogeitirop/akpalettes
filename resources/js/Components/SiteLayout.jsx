@@ -12,8 +12,11 @@ const navigation = [
 function Wordmark({ footer = false }) {
     return (
         <Link className={footer ? 'wordmark wordmark--footer' : 'wordmark'} href="/" aria-label="AK Palettes home">
-            <span className="wordmark-mark">AK</span>
-            <span className="wordmark-name">PALETTES</span>
+            {footer ? (
+                <img src="/images/brand/ak-palettes-logo-light.png" alt="" width="511" height="160" loading="lazy" />
+            ) : (
+                <img src="/images/brand/ak-palettes-logo-header.png" alt="" width="405" height="112" />
+            )}
         </Link>
     );
 }

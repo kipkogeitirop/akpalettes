@@ -13,8 +13,8 @@ export default function Login() {
             <Head title="Admin sign in — AK PALETTES" />
             <section className="admin-login-card">
                 <Link className="admin-brand admin-login-brand" href="/">
-                    <span className="wordmark-mark">AK</span>
-                    <span><strong>PALETTES</strong><small>STUDIO ADMIN</small></span>
+                    <img src="/images/brand/ak-palettes-logo-header.png" alt="AK Palettes" width="405" height="112" />
+                    <small>STUDIO ADMIN</small>
                 </Link>
                 <p className="admin-eyebrow">WELCOME BACK</p>
                 <h1>Your studio,<br /><em>your stories.</em></h1>

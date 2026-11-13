@@ -67,26 +67,12 @@ img {
 .wordmark {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
 }
 
-.wordmark-mark {
-    display: grid;
-    width: 39px;
-    height: 39px;
-    place-items: center;
-    border: 1px solid var(--orange);
-    border-radius: 50%;
-    color: var(--orange);
-    font-family: 'Playfair Display', serif;
-    font-size: 15px;
-    letter-spacing: -1px;
-}
-
-.wordmark-name {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2.8px;
+.wordmark img {
+    display: block;
+    width: auto;
+    height: 50px;
 }
 
 .main-nav {
@@ -649,13 +635,8 @@ img {
     color: var(--paper);
 }
 
-.wordmark--footer .wordmark-mark {
-    border-color: #e98462;
-    color: #e98462;
-}
-
-.wordmark--footer .wordmark-name {
-    font-size: 10px;
+.wordmark--footer img {
+    height: 56px;
 }
 
 .site-footer > p {
@@ -750,15 +731,12 @@ img {
         height: 72px;
     }
 
-    .wordmark-mark {
-        width: 34px;
+    .wordmark img {
         height: 34px;
-        font-size: 13px;
     }
 
-    .wordmark-name {
-        font-size: 10px;
-        letter-spacing: 2.2px;
+    .wordmark--footer img {
+        height: 48px;
     }
 
     .menu-toggle {
@@ -2090,21 +2068,17 @@ img {
 }
 
 .admin-brand {
-    display: flex;
-    align-items: center;
-    gap: 11px;
+    display: grid;
+    justify-items: start;
+    gap: 8px;
     padding: 0 7px 30px;
     border-bottom: 1px solid #e4ded5;
 }
 
-.admin-brand > span:last-child {
-    display: grid;
-    gap: 4px;
-}
-
-.admin-brand strong {
-    font-size: 11px;
-    letter-spacing: 2px;
+.admin-brand img {
+    display: block;
+    width: auto;
+    height: 38px;
 }
 
 .admin-brand small {
@@ -2696,7 +2670,7 @@ img {
 
 .admin-login-brand {
     margin-bottom: 42px;
-    padding: 0;
+    padding: 0 0 16px;
 }
 
 .admin-login-card h1 {
@@ -2777,10 +2751,8 @@ img {
         padding: 0 2px 12px;
     }
 
-    .admin-brand .wordmark-mark {
-        width: 32px;
-        height: 32px;
-        font-size: 12px;
+    .admin-brand img {
+        height: 34px;
     }
 
     .admin-sidebar nav {
