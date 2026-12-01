@@ -4,6 +4,7 @@ const navigation = [
     { label: 'Overview', href: '/admin' },
     { label: 'Artworks', href: '/admin/artworks' },
     { label: 'Site settings', href: '/admin/settings' },
+    { label: 'Account', href: '/admin/account' },
 ];
 
 export default function AdminLayout({ title, children }) {
@@ -33,7 +34,7 @@ export default function AdminLayout({ title, children }) {
                                 href={item.href}
                                 key={item.href}
                             >
-                                <span aria-hidden="true">{item.label === 'Overview' ? '⌂' : item.label === 'Artworks' ? '▧' : '⚙'}</span>
+                                <span aria-hidden="true">{item.label === 'Overview' ? '⌂' : item.label === 'Artworks' ? '▧' : item.label === 'Account' ? '◎' : '⚙'}</span>
                                 {item.label}
                             </Link>
                         );
