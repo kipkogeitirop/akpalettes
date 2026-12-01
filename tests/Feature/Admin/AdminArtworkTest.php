@@ -20,7 +20,6 @@ class AdminArtworkTest extends TestCase
         $this->actingAs($admin)
             ->post('/admin/artworks', [
                 'title' => 'A New Story',
-                'slug' => 'a-new-story',
                 'category' => 'Nature',
                 'alt' => 'A bright painting of flowers',
                 'description' => 'A study of colour and nature.',
@@ -68,7 +67,6 @@ class AdminArtworkTest extends TestCase
         $this->actingAs($admin)
             ->put("/admin/artworks/{$artwork->id}", [
                 'title' => 'A Quiet Balance',
-                'slug' => 'a-quiet-balance',
                 'category' => 'Indian traditions',
                 'alt' => 'A deity in a mural painting',
                 'description' => 'A revised story.',
@@ -83,12 +81,12 @@ class AdminArtworkTest extends TestCase
 
         $this->assertDatabaseHas('artworks', [
             'id' => $artwork->id,
-            'slug' => 'a-quiet-balance',
+            'slug' => 'ardhanarishvara',
             'image' => '/images/artworks/ardhanarishvara.jpg',
             'is_published' => false,
         ]);
 
-        $this->get('/gallery/a-quiet-balance')->assertNotFound();
+        $this->get('/gallery/ardhanarishvara')->assertNotFound();
     }
 
     public function test_artwork_form_rejects_an_invalid_category_and_image_type(): void
@@ -101,7 +99,6 @@ class AdminArtworkTest extends TestCase
             ->from('/admin/artworks/create')
             ->post('/admin/artworks', [
                 'title' => 'Unsafe Upload',
-                'slug' => 'unsafe-upload',
                 'category' => 'Not a gallery category',
                 'alt' => 'Artwork description',
                 'description' => 'A description.',

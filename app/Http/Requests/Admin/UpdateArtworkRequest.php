@@ -3,7 +3,6 @@
 namespace App\Http\Requests\Admin;
 
 use App\Enums\ArtworkAvailability;
-use App\Models\Artwork;
 use App\Models\User;
 use App\Support\ArtworkCatalog;
 use Illuminate\Foundation\Http\FormRequest;
@@ -18,17 +17,8 @@ class UpdateArtworkRequest extends FormRequest
 
     public function rules(): array
     {
-        $artwork = $this->route('artwork');
-
         return [
             'title' => ['required', 'string', 'max:255'],
-            'slug' => [
-                'required',
-                'string',
-                'max:160',
-                'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/',
-                Rule::unique('artworks', 'slug')->ignore($artwork instanceof Artwork ? $artwork->id : null),
-            ],
             'category' => ['required', 'string', Rule::in(ArtworkCatalog::Categories)],
             'availability' => ['nullable', Rule::enum(ArtworkAvailability::class)],
             'medium' => ['nullable', 'string', 'max:120'],

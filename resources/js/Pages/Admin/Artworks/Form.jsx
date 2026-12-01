@@ -4,7 +4,6 @@ import AdminLayout from '../AdminLayout';
 export default function ArtworkForm({ artwork, categories, availabilities }) {
     const form = useForm({
         title: artwork?.title ?? '',
-        slug: artwork?.slug ?? '',
         category: artwork?.category ?? categories[0],
         availability: artwork?.availability ?? '',
         medium: artwork?.medium ?? '',
@@ -48,12 +47,6 @@ export default function ArtworkForm({ artwork, categories, availabilities }) {
                             Title
                             <input maxLength="255" onChange={(event) => form.setData('title', event.target.value)} value={form.data.title} />
                             {form.errors.title && <span className="admin-error">{form.errors.title}</span>}
-                        </label>
-                        <label className="admin-field">
-                            URL slug
-                            <input maxLength="160" onChange={(event) => form.setData('slug', event.target.value)} value={form.data.slug} />
-                            <small>Lowercase letters, numbers and hyphens.</small>
-                            {form.errors.slug && <span className="admin-error">{form.errors.slug}</span>}
                         </label>
                         <label className="admin-field">
                             Category

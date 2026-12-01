@@ -19,7 +19,6 @@ class StoreArtworkRequest extends FormRequest
     {
         return [
             'title' => ['required', 'string', 'max:255'],
-            'slug' => ['required', 'string', 'max:160', 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/', Rule::unique('artworks', 'slug')],
             'category' => ['required', 'string', Rule::in(ArtworkCatalog::Categories)],
             'availability' => ['nullable', Rule::enum(ArtworkAvailability::class)],
             'medium' => ['nullable', 'string', 'max:120'],

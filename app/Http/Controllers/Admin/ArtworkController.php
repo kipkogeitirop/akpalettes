@@ -45,6 +45,7 @@ class ArtworkController extends Controller
     public function store(StoreArtworkRequest $request): RedirectResponse
     {
         $data = $request->validated();
+        $data['slug'] = $this->generateUniqueSlug($data['title']);
         $image = $request->file('image');
         $data['image'] = $this->storeImage($image);
         $data['thumbnail'] = $data['image'];
@@ -115,6 +116,20 @@ class ArtworkController extends Controller
             fn (ArtworkAvailability $availability): array => ['value' => $availability->value, 'label' => $availability->label()],
             ArtworkAvailability::cases(),
         );
+    }
+
+    private function generateUniqueSlug(string $title): string
+    {
+        $baseSlug = Str::slug($title) ?: 'artwork';
+        $slug = $baseSlug;
+        $suffix = 2;
+
+        while (Artwork::query()->where('slug', $slug)->exists()) {
+            $slug = "{$baseSlug}-{$suffix}";
+            $suffix++;
+        }
+
+        return $slug;
     }
 
     private function deleteUploadedImage(?string $path): void
