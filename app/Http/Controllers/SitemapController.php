@@ -17,6 +17,7 @@ class SitemapController extends Controller
             ['url' => url('/gallery'), 'priority' => '0.9', 'images' => []],
             ['url' => url('/about'), 'priority' => '0.8', 'images' => [url('/images/aloknanda-kundu.jpg')]],
             ['url' => url('/contact'), 'priority' => '0.6', 'images' => []],
+            ['url' => url('/card'), 'priority' => '0.6', 'images' => [url('/images/aloknanda-kundu.jpg')]],
         ];
 
         foreach ($catalog->all() as $artwork) {

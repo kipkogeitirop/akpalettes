@@ -42,6 +42,34 @@ export default function Contact({ seo }) {
                 </p>
             </section>
 
+            <section className="contact-qr-section" aria-label="Share the AK PALETTES digital artist card">
+                <div className="contact-qr-code">
+                    <img
+                        src="/images/ak-palettes-qr.png"
+                        alt="QR code linking to Aloknanda Kundu’s digital artist card"
+                        width="640"
+                        height="640"
+                    />
+                    <span>akpalettes.com/card</span>
+                </div>
+                <div className="contact-qr-copy">
+                    <div className="section-kicker">
+                        <span className="section-number">✳</span>
+                        <span>A little card, without the paper</span>
+                    </div>
+                    <h2>Take my details <em>with you.</em></h2>
+                    <p>Scan to open my digital artist card, explore my work and find all the ways to get in touch.</p>
+                    <div className="contact-qr-actions">
+                        <a className="text-link" href="/images/ak-palettes-qr.png" download="ak-palettes-qr.png">
+                            Download the QR code <ArrowIcon />
+                        </a>
+                        <a className="text-link" href="/card">
+                            Preview the card <ArrowIcon />
+                        </a>
+                    </div>
+                </div>
+            </section>
+
             <section className="contact-section">
                 <div className="contact-channels">
                     {hasWhatsApp && (

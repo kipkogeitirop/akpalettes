@@ -74,6 +74,7 @@ class SeoTest extends TestCase
             ->assertOk()
             ->assertHeader('Content-Type', 'application/xml; charset=UTF-8')
             ->assertSee('<loc>'.url('/about').'</loc>', false)
+            ->assertSee('<loc>'.url('/card').'</loc>', false)
             ->assertSee('<loc>'.url('/gallery/tree-of-peacocks').'</loc>', false)
             ->assertSee('<image:loc>'.url('/images/artworks/tree-of-peacocks.jpg').'</image:loc>', false)
             ->assertDontSee('/gallery/the-couple<', false)

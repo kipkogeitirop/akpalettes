@@ -72,6 +72,27 @@ Route::get('/contact', function (SeoMeta $seo) {
     ]);
 })->name('contact');
 
+Route::get('/card', function (SeoMeta $seo) {
+    return Inertia::render('ArtistCard', [
+        'seo' => $seo->page(
+            title: 'Aloknanda Kundu — Artist & Painter | AK PALETTES',
+            description: 'Meet Aloknanda Kundu, artist and painter behind AK PALETTES. Explore her work and get in touch about originals, commissions and collaborations.',
+            image: SeoMeta::PortraitImage,
+            imageAlt: 'Portrait of artist Aloknanda Kundu',
+            type: 'profile',
+            schema: [
+                [
+                    '@type' => 'ProfilePage',
+                    'name' => 'Aloknanda Kundu — Artist & Painter',
+                    'url' => url('/card'),
+                    'mainEntity' => ['@id' => url('/about').'#artist'],
+                ],
+                $seo->artist(),
+            ],
+        ),
+    ]);
+})->name('artist.card');
+
 Route::get('/sitemap.xml', [SitemapController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
 

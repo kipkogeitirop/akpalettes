@@ -19,6 +19,12 @@ class SitePagesTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page->component('Contact'));
     }
 
+    public function test_artist_card_page_is_rendered(): void
+    {
+        $this->get('/card')
+            ->assertInertia(fn (Assert $page) => $page->component('ArtistCard'));
+    }
+
     public function test_whatsapp_number_is_shared_as_digits_only(): void
     {
         config(['services.whatsapp.number' => '+254 712-345 678']);

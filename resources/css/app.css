@@ -1382,6 +1382,67 @@ img {
 
 /* Contact */
 
+.contact-qr-section {
+    display: grid;
+    width: min(100% - 112px, 1240px);
+    grid-template-columns: 220px 1fr;
+    align-items: center;
+    gap: 42px;
+    margin: 0 auto 76px;
+    padding: 26px;
+    border: 1px solid var(--line);
+    background: #fbf8f3;
+}
+
+.contact-qr-code {
+    display: grid;
+    gap: 10px;
+    justify-items: center;
+}
+
+.contact-qr-code img {
+    width: 100%;
+    padding: 10px;
+    background: white;
+}
+
+.contact-qr-code span {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.contact-qr-copy h2 {
+    margin: 18px 0 12px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 500;
+    letter-spacing: -1px;
+}
+
+.contact-qr-copy h2 em {
+    color: var(--orange);
+    font-weight: 500;
+}
+
+.contact-qr-copy p {
+    max-width: 470px;
+    margin: 0 0 20px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.contact-qr-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+}
+
+.contact-qr-actions .text-link {
+    margin-top: 0;
+}
+
 .contact-section {
     display: grid;
     width: min(100% - 112px, 1240px);
@@ -1390,6 +1451,250 @@ img {
     gap: 7%;
     margin: 0 auto;
     padding: 0 0 100px;
+}
+
+.artist-card-page {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    padding: 42px 24px;
+    background:
+        radial-gradient(ellipse at 12% 18%, rgb(215 92 58 / 9%), transparent 32%),
+        var(--paper);
+}
+
+.artist-card-page-header,
+.artist-card-page-footer {
+    display: flex;
+    width: min(100%, 980px);
+    align-items: center;
+    justify-content: space-between;
+}
+
+.artist-card-page-header img {
+    width: auto;
+    height: 42px;
+}
+
+.artist-card-site-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.artist-card-site-link svg,
+.artist-card-action svg,
+.artist-card-details svg,
+.artist-card-portfolio svg {
+    width: 17px;
+    height: 17px;
+}
+
+.artist-card {
+    display: grid;
+    width: min(100%, 980px);
+    min-height: 540px;
+    grid-template-columns: 0.82fr 1.18fr;
+    overflow: hidden;
+    border: 1px solid rgb(52 40 54 / 10%);
+    background: #fffdfa;
+    box-shadow: 0 28px 80px rgb(52 40 54 / 12%);
+}
+
+.artist-card-visual {
+    position: relative;
+    min-height: 540px;
+    overflow: hidden;
+    background: var(--plum);
+}
+
+.artist-card-visual::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(29 22 29 / 2%) 35%, rgb(29 22 29 / 78%) 100%);
+    content: '';
+}
+
+.artist-card-portrait {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+}
+
+.artist-card-visual-brand {
+    position: absolute;
+    z-index: 1;
+    right: 30px;
+    bottom: 30px;
+    left: 30px;
+    color: white;
+}
+
+.artist-card-visual-brand img {
+    width: min(100%, 190px);
+    height: auto;
+}
+
+.artist-card-visual-brand p {
+    margin: 12px 0 0;
+    color: rgb(255 255 255 / 82%);
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-style: italic;
+}
+
+.artist-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    padding: clamp(36px, 5vw, 64px);
+}
+
+.artist-card-role {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+}
+
+.artist-card-role span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--orange);
+}
+
+.artist-card-content h1 {
+    margin: 19px 0 15px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 62px);
+    font-weight: 500;
+    letter-spacing: -1.7px;
+    line-height: 1.05;
+}
+
+.artist-card-content h1 em {
+    color: var(--orange);
+    font-weight: 500;
+}
+
+.artist-card-intro {
+    max-width: 390px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.artist-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.artist-card-action {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 15px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    font-size: 11px;
+    font-weight: 600;
+    transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.artist-card-action--whatsapp {
+    border-color: var(--whatsapp);
+    background: var(--whatsapp);
+    color: white;
+}
+
+.artist-card-action--whatsapp:hover {
+    border-color: #0b6233;
+    background: #0b6233;
+}
+
+.artist-card-action--email:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+}
+
+.artist-card-action svg {
+    width: 16px;
+    height: 16px;
+}
+
+.artist-card-details {
+    display: grid;
+    width: 100%;
+    gap: 0;
+    margin-top: 25px;
+    border-top: 1px solid var(--line);
+}
+
+.artist-card-details a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 11px;
+}
+
+.artist-card-details a:hover strong {
+    color: var(--orange);
+}
+
+.artist-card-details span {
+    color: var(--muted);
+}
+
+.artist-card-details strong {
+    overflow-wrap: anywhere;
+    font-weight: 500;
+    text-align: right;
+    transition: color 180ms ease;
+}
+
+.artist-card-portfolio {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+    color: var(--orange);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.artist-card-page-footer {
+    justify-content: center;
+    gap: 9px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.artist-card-page-footer span {
+    color: var(--orange);
 }
 
 .contact-channels {
@@ -1877,8 +2182,27 @@ img {
 @media (max-width: 900px) {
     .page-hero,
     .artwork-detail,
-    .contact-section {
+    .contact-section,
+    .contact-qr-section {
         width: min(100% - 64px, 1240px);
+    }
+
+    .contact-qr-section {
+        grid-template-columns: 180px 1fr;
+        gap: 28px;
+    }
+
+    .artist-card {
+        min-height: 500px;
+        grid-template-columns: 0.72fr 1.28fr;
+    }
+
+    .artist-card-visual {
+        min-height: 500px;
+    }
+
+    .artist-card-content {
+        padding: 38px;
     }
 
     .contact-band,
@@ -1921,8 +2245,69 @@ img {
 @media (max-width: 620px) {
     .page-hero,
     .artwork-detail,
-    .contact-section {
+    .contact-section,
+    .contact-qr-section {
         width: calc(100% - 40px);
+    }
+
+    .contact-qr-section {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        margin-bottom: 60px;
+        padding: 20px;
+    }
+
+    .contact-qr-code img {
+        width: min(100%, 220px);
+    }
+
+    .artist-card-page {
+        justify-content: start;
+        gap: 20px;
+        padding: 24px 16px;
+    }
+
+    .artist-card-page-header img {
+        height: 34px;
+    }
+
+    .artist-card-site-link {
+        font-size: 10px;
+    }
+
+    .artist-card {
+        grid-template-columns: 1fr;
+    }
+
+    .artist-card-visual {
+        min-height: 0;
+        aspect-ratio: 1.2;
+    }
+
+    .artist-card-visual-brand {
+        right: 22px;
+        bottom: 20px;
+        left: 22px;
+    }
+
+    .artist-card-content {
+        padding: 28px 22px;
+    }
+
+    .artist-card-content h1 {
+        font-size: clamp(42px, 12vw, 54px);
+    }
+
+    .artist-card-actions {
+        width: 100%;
+    }
+
+    .artist-card-action {
+        flex: 1 1 100%;
+    }
+
+    .artist-card-page-footer {
+        font-size: 9px;
     }
 
     .page-hero {
