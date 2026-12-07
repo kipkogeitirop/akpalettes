@@ -16,6 +16,7 @@ class AdminSettingsTest extends TestCase
         $settings = SiteSetting::values();
         $settings['home_intro_heading'] = 'Every colour has a story.';
         $settings['contact_email'] = 'studio@example.com';
+        $settings['mobile_number'] = '+254 701893050';
         $settings['whatsapp_number'] = '+254 700 123 456';
 
         $this->actingAs($admin)
@@ -32,6 +33,7 @@ class AdminSettingsTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page
                 ->where('siteContent.home_intro_heading', 'Every colour has a story.')
                 ->where('contact.email', 'studio@example.com')
+                ->where('contact.mobile', '+254 701893050')
                 ->where('contact.whatsapp', '254700123456'));
     }
 

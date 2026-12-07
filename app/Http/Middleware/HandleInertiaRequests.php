@@ -46,6 +46,7 @@ class HandleInertiaRequests extends Middleware
             'siteContent' => $settings,
             'contact' => [
                 'email' => $settings['contact_email'],
+                'mobile' => trim($settings['mobile_number']) ?: null,
                 'whatsapp' => preg_replace('/\D/', '', $settings['whatsapp_number']) ?: null,
             ],
         ];

@@ -29,11 +29,12 @@ return [
     ],
 
     'contact' => [
-        'email' => env('CONTACT_EMAIL', 'hello@akpalettes.com'),
+        'email' => env('CONTACT_EMAIL', 'nanda@akpalettes.com'),
+        'mobile' => env('CONTACT_MOBILE', '+254 701893050'),
     ],
 
     'whatsapp' => [
-        'number' => env('WHATSAPP_NUMBER'),
+        'number' => env('WHATSAPP_NUMBER', '971557057156'),
     ],
 
     'slack' => [

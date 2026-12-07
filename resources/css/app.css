@@ -1383,37 +1383,68 @@ img {
 /* Contact */
 
 .contact-qr-section {
+    position: relative;
+    isolation: isolate;
     display: grid;
     width: min(100% - 112px, 1240px);
-    grid-template-columns: 220px 1fr;
+    grid-template-columns: 252px 1fr;
     align-items: center;
-    gap: 42px;
+    gap: 48px;
     margin: 0 auto 76px;
-    padding: 26px;
-    border: 1px solid var(--line);
-    background: #fbf8f3;
+    padding: 38px;
+    overflow: hidden;
+    background: var(--plum);
+}
+
+.contact-qr-section::before {
+    position: absolute;
+    z-index: -1;
+    top: -190px;
+    right: 3%;
+    width: 390px;
+    aspect-ratio: 1;
+    border: 1px solid rgb(255 255 255 / 9%);
+    border-radius: 50%;
+    content: '';
 }
 
 .contact-qr-code {
+    position: relative;
+    z-index: 1;
     display: grid;
-    gap: 10px;
-    justify-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: #fffdfa;
+    box-shadow: 0 16px 40px rgb(19 13 20 / 22%);
 }
 
 .contact-qr-code img {
     width: 100%;
-    padding: 10px;
-    background: white;
+    padding: 0;
+    background: transparent;
 }
 
 .contact-qr-code span {
     color: var(--muted);
+    text-align: center;
+}
+
+.contact-qr-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.contact-qr-url {
     font-size: 11px;
-    letter-spacing: 1px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
 }
 
 .contact-qr-copy h2 {
     margin: 18px 0 12px;
+    color: var(--paper);
     font-family: 'Playfair Display', serif;
     font-size: clamp(32px, 4vw, 48px);
     font-weight: 500;
@@ -1421,26 +1452,55 @@ img {
 }
 
 .contact-qr-copy h2 em {
-    color: var(--orange);
+    color: #e98462;
     font-weight: 500;
+}
+
+.contact-qr-copy .section-kicker {
+    color: #c4b8bd;
+}
+
+.contact-qr-copy .section-number {
+    color: #e98462;
 }
 
 .contact-qr-copy p {
     max-width: 470px;
     margin: 0 0 20px;
-    color: var(--muted);
+    color: #d3cbd0;
     font-size: 14px;
     line-height: 1.8;
 }
 
 .contact-qr-actions {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-wrap: wrap;
-    gap: 0 24px;
+    gap: 10px;
 }
 
 .contact-qr-actions .text-link {
+    min-height: 42px;
+    justify-content: center;
     margin-top: 0;
+    padding: 11px 15px;
+    border: 1px solid rgb(255 255 255 / 38%);
+    border-radius: 24px;
+    color: var(--paper);
+    font-size: 11px;
+}
+
+.contact-qr-actions .text-link:first-child {
+    border-color: var(--paper);
+    background: var(--paper);
+    color: var(--plum);
+}
+
+.contact-qr-actions .text-link:hover {
+    border-color: #e98462;
+    background: #e98462;
+    color: var(--plum);
 }
 
 .contact-section {
@@ -1631,7 +1691,7 @@ img {
     background: #0b6233;
 }
 
-.artist-card-action--email:hover {
+.artist-card-action--outline:hover {
     border-color: var(--orange);
     color: var(--orange);
 }
@@ -2188,8 +2248,9 @@ img {
     }
 
     .contact-qr-section {
-        grid-template-columns: 180px 1fr;
-        gap: 28px;
+        grid-template-columns: 220px 1fr;
+        gap: 30px;
+        padding: 30px;
     }
 
     .artist-card {
@@ -2257,8 +2318,22 @@ img {
         padding: 20px;
     }
 
+    .contact-qr-code {
+        width: min(100%, 260px);
+        justify-self: center;
+    }
+
     .contact-qr-code img {
-        width: min(100%, 220px);
+        width: 100%;
+    }
+
+    .contact-qr-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .contact-qr-actions .text-link {
+        width: 100%;
     }
 
     .artist-card-page {

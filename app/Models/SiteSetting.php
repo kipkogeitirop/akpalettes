@@ -35,7 +35,8 @@ class SiteSetting extends Model
     {
         return [
             ...self::Defaults,
-            'contact_email' => config('services.contact.email', 'hello@akpalettes.com'),
+            'contact_email' => config('services.contact.email', 'nanda@akpalettes.com'),
+            'mobile_number' => config('services.contact.mobile', ''),
             'whatsapp_number' => config('services.whatsapp.number', ''),
             ...static::query()->pluck('value', 'key')->all(),
         ];

@@ -6,7 +6,7 @@ import WhatsAppIcon from '../Components/WhatsAppIcon';
 
 export default function ArtistCard({ seo }) {
     const { siteContent } = usePage().props;
-    const { email, hasWhatsApp, whatsappNumber, whatsappUrl } = useContact();
+    const { email, hasMobile, mobileNumber, hasWhatsApp, whatsappNumber, whatsappUrl } = useContact();
     const instagramHandle = siteContent.instagram_handle?.replace(/^@/, '');
 
     return (
@@ -18,9 +18,9 @@ export default function ArtistCard({ seo }) {
                     <Link href="/" aria-label="AK PALETTES home">
                         <img src="/images/brand/ak-palettes-logo-header.png" alt="AK PALETTES" width="405" height="112" />
                     </Link>
-                    <Link className="artist-card-site-link" href="/">
-                        Visit the website <ArrowIcon diagonal />
-                    </Link>
+                    <a className="artist-card-site-link" href="https://www.akpalettes.com">
+                        www.akpalettes.com <ArrowIcon diagonal />
+                    </a>
                 </header>
 
                 <article className="artist-card">
@@ -56,7 +56,12 @@ export default function ArtistCard({ seo }) {
                                     <WhatsAppIcon /> Message on WhatsApp
                                 </a>
                             )}
-                            <a className="artist-card-action artist-card-action--email" href={`mailto:${email}`}>
+                            {hasMobile && (
+                                <a className="artist-card-action artist-card-action--outline" href={`tel:${mobileNumber.replace(/[^\d+]/g, '')}`}>
+                                    Call Aloknanda <ArrowIcon diagonal />
+                                </a>
+                            )}
+                            <a className="artist-card-action artist-card-action--outline" href={`mailto:${email}`}>
                                 Email Aloknanda <ArrowIcon diagonal />
                             </a>
                         </div>
@@ -66,6 +71,12 @@ export default function ArtistCard({ seo }) {
                                 <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
                                     <span>WhatsApp</span>
                                     <strong>+{whatsappNumber}</strong>
+                                </a>
+                            )}
+                            {hasMobile && (
+                                <a href={`tel:${mobileNumber.replace(/[^\d+]/g, '')}`}>
+                                    <span>Mobile</span>
+                                    <strong>{mobileNumber}</strong>
                                 </a>
                             )}
                             <a href={`mailto:${email}`}>

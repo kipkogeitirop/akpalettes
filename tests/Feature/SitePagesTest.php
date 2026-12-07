@@ -27,12 +27,20 @@ class SitePagesTest extends TestCase
 
     public function test_whatsapp_number_is_shared_as_digits_only(): void
     {
-        config(['services.whatsapp.number' => '+254 712-345 678']);
+        config(['services.whatsapp.number' => '+971 557 057 156']);
 
         $this->get('/contact')
             ->assertInertia(fn (Assert $page) => $page
-                ->where('contact.whatsapp', '254712345678')
+                ->where('contact.whatsapp', '971557057156')
                 ->where('contact.email', config('services.contact.email')));
+    }
+
+    public function test_mobile_number_is_shared_with_the_artist_card(): void
+    {
+        config(['services.contact.mobile' => '+254 701893050']);
+
+        $this->get('/card')
+            ->assertInertia(fn (Assert $page) => $page->where('contact.mobile', '+254 701893050'));
     }
 
     public function test_whatsapp_is_omitted_when_no_number_is_configured(): void

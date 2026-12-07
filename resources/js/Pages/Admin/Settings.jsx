@@ -54,6 +54,12 @@ export default function Settings({ settings }) {
                             {form.errors.contact_email && <span className="admin-error">{form.errors.contact_email}</span>}
                         </label>
                         <label className="admin-field">
+                            Mobile number
+                            <input autoComplete="tel" onChange={(event) => form.setData('mobile_number', event.target.value)} placeholder="+254 701893050" value={form.data.mobile_number ?? ''} />
+                            <small>Shown as Aloknanda’s direct mobile number.</small>
+                            {form.errors.mobile_number && <span className="admin-error">{form.errors.mobile_number}</span>}
+                        </label>
+                        <label className="admin-field">
                             WhatsApp number
                             <input autoComplete="tel" onChange={(event) => form.setData('whatsapp_number', event.target.value)} placeholder="+254 700 000 000" value={form.data.whatsapp_number ?? ''} />
                             <small>Include your country code. Leave blank to hide WhatsApp links.</small>

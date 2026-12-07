@@ -23,6 +23,7 @@ class UpdateSiteSettingRequest extends FormRequest
             'about_influences' => ['required', 'string', 'max:2000'],
             'about_colour' => ['required', 'string', 'max:1000'],
             'contact_email' => ['required', 'email', 'max:255'],
+            'mobile_number' => ['nullable', 'string', 'regex:/^[+0-9\s().-]{0,30}$/'],
             'whatsapp_number' => ['nullable', 'string', 'regex:/^[+0-9\s().-]{0,30}$/'],
             'instagram_handle' => ['nullable', 'string', 'max:30', 'regex:/^@?[A-Za-z0-9._]+$/'],
             'testimonial_quote' => ['nullable', 'string', 'max:600'],

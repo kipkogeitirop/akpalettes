@@ -28,7 +28,7 @@ const topics = [
 ];
 
 export default function Contact({ seo }) {
-    const { email, hasWhatsApp, whatsappNumber, whatsappUrl } = useContact();
+    const { email, hasMobile, mobileNumber, hasWhatsApp, whatsappNumber, whatsappUrl } = useContact();
 
     return (
         <SiteLayout>
@@ -44,13 +44,14 @@ export default function Contact({ seo }) {
 
             <section className="contact-qr-section" aria-label="Share the AK PALETTES digital artist card">
                 <div className="contact-qr-code">
+                    <span className="contact-qr-label">Scan to meet the artist</span>
                     <img
                         src="/images/ak-palettes-qr.png"
                         alt="QR code linking to Aloknanda Kundu’s digital artist card"
                         width="640"
                         height="640"
                     />
-                    <span>akpalettes.com/card</span>
+                    <span className="contact-qr-url">www.akpalettes.com/card</span>
                 </div>
                 <div className="contact-qr-copy">
                     <div className="section-kicker">
@@ -78,6 +79,15 @@ export default function Contact({ seo }) {
                             <span className="contact-channel-label">The quickest way</span>
                             <strong>Chat on WhatsApp</strong>
                             <span className="contact-channel-detail">+{whatsappNumber}</span>
+                            <span className="contact-channel-arrow"><ArrowIcon diagonal /></span>
+                        </a>
+                    )}
+                    {hasMobile && (
+                        <a className="contact-channel" href={`tel:${mobileNumber.replace(/[^\d+]/g, '')}`}>
+                            <span className="contact-channel-icon">☎</span>
+                            <span className="contact-channel-label">Call or text</span>
+                            <strong>Aloknanda’s mobile</strong>
+                            <span className="contact-channel-detail">{mobileNumber}</span>
                             <span className="contact-channel-arrow"><ArrowIcon diagonal /></span>
                         </a>
                     )}
