@@ -27,7 +27,7 @@ class ArtworkController extends Controller
                 ->map(fn (Artwork $artwork): array => [
                     ...$artwork->only(['id', 'title', 'slug', 'category', 'is_published', 'featured', 'in_hero', 'sort_order']),
                     'availability_label' => $artwork->availability?->label(),
-                    'image_url' => $this->imageUrl($artwork->image),
+                    'image_url' => ArtworkCatalog::imageUrl($artwork->image),
                 ])
                 ->all(),
         ]);
@@ -61,7 +61,7 @@ class ArtworkController extends Controller
         return inertia('Admin/Artworks/Form', [
             'artwork' => [
                 ...$artwork->toArray(),
-                'image_url' => $this->imageUrl($artwork->image),
+                'image_url' => ArtworkCatalog::imageUrl($artwork->image),
             ],
             'categories' => ArtworkCatalog::Categories,
             'availabilities' => $this->availabilityOptions(),
@@ -150,10 +150,5 @@ class ArtworkController extends Controller
         }
 
         return $path;
-    }
-
-    private function imageUrl(string $path): string
-    {
-        return Str::startsWith($path, '/') ? $path : Storage::disk('public')->url($path);
     }
 }

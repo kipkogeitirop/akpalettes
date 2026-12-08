@@ -286,8 +286,8 @@ class ArtworkCatalog
             'availability_label' => $artwork->availability?->label(),
             'medium' => $artwork->medium,
             'dimensions' => $artwork->dimensions,
-            'image' => $this->imageUrl($artwork->image),
-            'thumbnail' => $this->imageUrl($artwork->thumbnail ?? $artwork->image),
+            'image' => self::imageUrl($artwork->image),
+            'thumbnail' => self::imageUrl($artwork->thumbnail ?? $artwork->image),
         ];
     }
 
@@ -311,8 +311,24 @@ class ArtworkCatalog
         );
     }
 
-    private function imageUrl(string $path): string
+    /**
+     * Turn a stored image path into a URL the browser can load.
+     *
+     * Uploads on the local public disk get a root-relative URL (/storage/...), so they load
+     * on whatever domain the site is served from, even if APP_URL is out of date.
+     */
+    public static function imageUrl(string $path): string
     {
-        return str_starts_with($path, '/') ? $path : Storage::disk('public')->url($path);
+        if (str_starts_with($path, '/')) {
+            return $path;
+        }
+
+        $url = Storage::disk('public')->url($path);
+
+        if (config('filesystems.disks.public.driver') !== 'local') {
+            return $url;
+        }
+
+        return parse_url($url, PHP_URL_PATH) ?: $url;
     }
 }
