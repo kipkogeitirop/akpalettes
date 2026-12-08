@@ -141,4 +141,67 @@ class AdminArtworkTest extends TestCase
         $this->assertModelMissing($artwork);
         Storage::disk('public')->assertMissing($path);
     }
+
+    public function test_large_phone_photos_are_resized_with_a_separate_thumbnail(): void
+    {
+        Storage::fake('public');
+        $admin = User::factory()->create();
+        $admin->forceFill(['is_admin' => true])->save();
+
+        $this->actingAs($admin)
+            ->post('/admin/artworks', [
+                'title' => 'Big Canvas',
+                'category' => 'Nature',
+                'alt' => 'A large painting',
+                'description' => 'Photographed on a phone.',
+                'image' => UploadedFile::fake()->image('phone-photo.png', 4000, 3000),
+                'featured' => false,
+                'in_hero' => false,
+                'is_published' => true,
+                'sort_order' => 30,
+            ])
+            ->assertSessionHasNoErrors();
+
+        $artwork = Artwork::query()->where('slug', 'big-canvas')->firstOrFail();
+        $disk = Storage::disk('public');
+
+        $this->assertSame([1600, 1200], [$artwork->width, $artwork->height]);
+        $this->assertNotSame($artwork->image, $artwork->thumbnail);
+        $this->assertStringEndsWith('.jpg', $artwork->image);
+        $this->assertSame([1600, 1200], array_slice(getimagesizefromstring($disk->get($artwork->image)), 0, 2));
+        $this->assertSame([800, 600], array_slice(getimagesizefromstring($disk->get($artwork->thumbnail)), 0, 2));
+    }
+
+    public function test_replacing_an_image_removes_the_old_image_and_thumbnail(): void
+    {
+        Storage::fake('public');
+        $admin = User::factory()->create();
+        $admin->forceFill(['is_admin' => true])->save();
+        $artwork = Artwork::query()->create([
+            'title' => 'Second Draft',
+            'slug' => 'second-draft',
+            'category' => 'Nature',
+            'alt' => 'A second draft',
+            'description' => 'A second draft.',
+            'image' => UploadedFile::fake()->image('old.jpg')->store('artworks', 'public'),
+            'thumbnail' => UploadedFile::fake()->image('old-sm.jpg')->store('artworks', 'public'),
+            'featured' => false,
+            'is_published' => true,
+            'sort_order' => 40,
+        ]);
+        $oldImages = [$artwork->image, $artwork->thumbnail];
+
+        $this->actingAs($admin)
+            ->put("/admin/artworks/{$artwork->id}", [
+                ...$artwork->only(['title', 'slug', 'category', 'alt', 'description', 'featured', 'is_published', 'sort_order']),
+                'in_hero' => false,
+                'image' => UploadedFile::fake()->image('new.jpg', 1200, 900),
+            ])
+            ->assertSessionHasNoErrors();
+
+        $artwork->refresh();
+
+        Storage::disk('public')->assertMissing($oldImages);
+        Storage::disk('public')->assertExists([$artwork->image, $artwork->thumbnail]);
+    }
 }

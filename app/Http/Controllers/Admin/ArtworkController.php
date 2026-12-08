@@ -8,6 +8,7 @@ use App\Http\Requests\Admin\StoreArtworkRequest;
 use App\Http\Requests\Admin\UpdateArtworkRequest;
 use App\Models\Artwork;
 use App\Support\ArtworkCatalog;
+use App\Support\ArtworkImageProcessor;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -17,6 +18,8 @@ use RuntimeException;
 
 class ArtworkController extends Controller
 {
+    public function __construct(private ArtworkImageProcessor $images) {}
+
     public function index(): Response
     {
         return inertia('Admin/Artworks/Index', [
@@ -46,10 +49,7 @@ class ArtworkController extends Controller
     {
         $data = $request->validated();
         $data['slug'] = $this->generateUniqueSlug($data['title']);
-        $image = $request->file('image');
-        $data['image'] = $this->storeImage($image);
-        $data['thumbnail'] = $data['image'];
-        [$data['width'], $data['height']] = $image->dimensions();
+        $data = [...$data, ...$this->storeImage($request->file('image'))];
 
         Artwork::query()->create($data);
 
@@ -72,19 +72,18 @@ class ArtworkController extends Controller
     {
         $data = $request->validated();
 
+        $oldImages = [];
+
         if ($request->hasFile('image')) {
-            $oldImage = $artwork->image;
-            $image = $request->file('image');
-            $data['image'] = $this->storeImage($image);
-            $data['thumbnail'] = $data['image'];
-            [$data['width'], $data['height']] = $image->dimensions();
+            $oldImages = array_unique([$artwork->image, $artwork->thumbnail]);
+            $data = [...$data, ...$this->storeImage($request->file('image'))];
         } else {
             unset($data['image']);
         }
 
         $artwork->update($data);
 
-        if (isset($oldImage)) {
+        foreach ($oldImages as $oldImage) {
             $this->deleteUploadedImage($oldImage);
         }
 
@@ -141,14 +140,11 @@ class ArtworkController extends Controller
         }
     }
 
-    private function storeImage(UploadedFile $image): string
+    /**
+     * @return array{image: string, thumbnail: string, width: int, height: int}
+     */
+    private function storeImage(UploadedFile $image): array
     {
-        $path = $image->store('artworks', 'public');
-
-        if ($path === false) {
-            throw new RuntimeException('The artwork image could not be stored.');
-        }
-
-        return $path;
+        return $this->images->process($image->get());
     }
 }
