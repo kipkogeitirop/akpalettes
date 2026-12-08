@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Enums\ArtworkAvailability;
 use App\Models\Artwork;
 use App\Support\ArtworkCatalog;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
@@ -76,5 +77,22 @@ class GalleryPageTest extends TestCase
     public function test_unknown_artwork_returns_not_found(): void
     {
         $this->get('/gallery/not-a-real-painting')->assertNotFound();
+    }
+
+    public function test_uploaded_images_load_from_the_current_domain_even_if_app_url_is_wrong(): void
+    {
+        config(['filesystems.disks.public.url' => 'http://localhost/storage']);
+        Storage::forgetDisk('public');
+
+        Artwork::query()->where('slug', 'the-couple')->update([
+            'image' => 'artworks/uploaded-painting.jpg',
+            'thumbnail' => null,
+        ]);
+
+        $this->get('/gallery/the-couple')
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('artwork.image', '/storage/artworks/uploaded-painting.jpg')
+                ->where('artwork.thumbnail', '/storage/artworks/uploaded-painting.jpg')
+                ->where('seo.image', url('/storage/artworks/uploaded-painting.jpg')));
     }
 }
